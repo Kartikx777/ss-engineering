@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - SS Engineering Works</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style>
+    :root {
+      --primary: #0056b3;
+      --primary-dark: #003d7a;
+      --secondary: #ff6b00;
+      --dark: #1f2a44;
+      --light: #f8f9fa;
+      --accent: #00a8e8;
+      --success: #28a745;
+      --warning: #ffc107;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    body {
+      line-height: 1.6;
+      background: #f4f4f4;
+      scroll-behavior: smooth;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 100px 20px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover;
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    header img {
+      width: 180px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+      transition: transform 0.5s ease;
+    }
+
+    header img:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .back-button {
+      position: absolute;
+      left: 30px;
+      top: 30px;
+      padding: 12px 20px;
+      background: var(--secondary);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      z-index: 10;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .back-button i {
+      margin-right: 8px;
+    }
+
+    .back-button:hover {
+      background: #e55e00;
+      transform: translateY(-3px);
+    }
+
+    nav {
+      background: var(--dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 8px 15px;
+      font-weight: 500;
+      font-size: 16px;
+      transition: all 0.3s;
+      padding: 10px 20px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+    }
+
+    nav a i {
+      margin-right: 8px;
+    }
+
+    nav a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    nav a.active {
+      background: var(--secondary);
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.6s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary));
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      margin-bottom: 30px;
+      font-size: 2.5rem;
+      text-align: center;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+
+    h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    p {
+      font-size: 17px;
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin: 40px 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 30px;
+      min-width: 200px;
+    }
+
+    .stat-number {
+      font-size: 50px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      transition: all 0.5s ease;
+    }
+
+    .stat-label {
+      font-size: 18px;
+      color: #666;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 40px auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: var(--primary);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      width: 50%;
+      box-sizing: border-box;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: var(--secondary);
+      border-radius: 50%;
+      top: 15px;
+      z-index: 1;
+    }
+
+    .left {
+      left: 0;
+    }
+
+    .right {
+      left: 50%;
+    }
+
+    .left::after {
+      right: -10px;
+    }
+
+    .right::after {
+      left: -10px;
+    }
+
+    .timeline-content {
+      padding: 25px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .values-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .value-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      text-align: center;
+      border-top: 5px solid var(--accent);
+    }
+
+    .value-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .value-icon {
+      font-size: 50px;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .achievements {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .achievement-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      text-align: center;
+      border-left: 5px solid var(--success);
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .achievement-icon {
+      font-size: 40px;
+      color: var(--success);
+      margin-bottom: 20px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      position: relative;
+      transition: all 0.3s ease;
+      border-top: 5px solid var(--accent);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .testimonial-card::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 60px;
+  color: rgba(0, 168, 232, 0.1);
+  font-family: serif;
+  line-height: 1;
+}
+
+
+    .testimonial-card p {
+      font-style: italic;
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 1;
+      font-size: 16px;
+    }
+
+    .testimonial-card h4 {
+      color: var(--primary);
+      text-align: right;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .testimonial-card h4::before {
+      content: "- ";
+    }
+
+    .testimonial-card .rating {
+      color: var(--warning);
+      margin-bottom: 15px;
+    }
+
+    .sustainability {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      margin: 40px 0;
+    }
+
+    .sustainability-content {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .sustainability-image {
+      flex: 1;
+      min-width: 300px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .sustainability-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .sustainability-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .cta-container {
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 15px;
+      color: white;
+      margin: 40px 0;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 15px 40px;
+      background: var(--secondary);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .cta-button:hover {
+      background: #ff8c00;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--dark);
+      color: white;
+      margin-top: 60px;
+      position: relative;
+    }
+
+    footer::before {
+      content: "Since 2000";
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      font-weight: 300;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      margin: 0 15px;
+      color: white;
+      transition: all 0.3s ease;
+      font-size: 22px;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      width: 60px;
+      height: 60px;
+      background: var(--secondary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 99;
+    }
+
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 80px 20px 40px;
+      }
+      
+      .back-button {
+        left: 15px;
+        top: 15px;
+        padding: 10px 15px;
+        font-size: 14px;
+      }
+      
+      nav a {
+        font-size: 14px;
+        padding: 8px 12px;
+        margin: 5px;
+      }
+      
+      section {
+        margin: 20px 10px;
+        padding: 30px 15px;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+      }
+      
+      h3 {
+        font-size: 1.5rem;
+      }
+      
+      .timeline::before {
+        left: 31px;
+      }
+
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+
+      .timeline-item::after {
+        left: 21px;
+      }
+
+      .left::after, .right::after {
+        left: 21px;
+      }
+
+      .right {
+        left: 0%;
+      }
+
+      .back-to-top {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="back-button"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    <img src="lord-ganesha-the-lord-of-wisdom-design-art-illustration-vector-removebg-preview.png" alt="SS Engineering Works Logo">
+    <h1 class="animate__animated animate__fadeInDown">About Us</h1>
+    <p class="animate__animated animate__fadeIn" style="max-width: 800px; margin: 0 auto; font-size: 1.2rem;">Engineering Excellence Since 2000</p>
+  </header>
+
+  <nav>
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a>
+    <a href="product.html"><i class="fas fa-box-open"></i> Products</a>
+    <a href="#history"><i class="fas fa-history"></i> History</a>
+    <a href="#values"><i class="fas fa-star"></i> Values</a>
+    <a href="#achievements"><i class="fas fa-trophy"></i> Achievements</a>
+    <a href="#testimonials"><i class="fas fa-comments"></i> Testimonials</a>
+    <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+  </nav>
+
+  <section id="who-we-are" class="animate__animated">
+    <div class="about-content">
+      <h2>Who We Are</h2>
+      <p>SS Engineering Works has been a pioneer in the engineering industry since our establishment in 2000. For over 23 years, we've been dedicated to manufacturing high-performance, durable machinery that transforms industrial operations across India.</p>
+      <p>Our journey began with a small workshop and a big vision: to revolutionize industrial machinery with innovative engineering solutions. Today, we stand as a trusted industry leader, serving clients nationwide with cutting-edge technology and unwavering commitment to quality.</p>
+    </div>
+    
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-number" data-count="23">0</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="5000">0</div>
+        <div class="stat-label">Machines Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="45">0</div>
+        <div class="stat-label">Cities Served</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="98">0</div>
+        <div class="stat-label">% Client Satisfaction</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" class="animate__animated">
+    <h2>Our History</h2>
+    <div class="about-content">
+      <p>Founded in 2000 by visionary engineers, SS Engineering Works started as a modest workshop with a mission to transform India's industrial landscape. Over the decades, we've grown into a nationally recognized manufacturer of high-quality industrial machinery.</p>
+    </div>
+    
+    <div class="timeline">
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <h3>2000 - The Beginning</h3>
+          <p>Established with a small team of 5 engineers in Delhi NCR, focusing on custom machinery solutions.</p>
+        </div>
+      </div>
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <h3>2005 - First Expansion</h3>
+          <p>Moved to a larger facility and introduced our flagship Plastic Dana Machine, revolutionizing the recycling industry.</p>
+        </div>
+      </div>
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <h3>2010 - National Recognition</h3>
+          <p>Received the National Engineering Excellence Award for innovation in industrial machinery design.</p>
+        </div>
+      </div>
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <h3>2015 - Technological Leap</h3>
+          <p>Integrated CNC technology into our manufacturing process, enhancing precision and efficiency.</p>
+        </div>
+      </div>
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <h3>2020 - Pan-India Network</h3>
+          <p>Established service centers across 10 states, ensuring nationwide support for our clients.</p>
+        </div>
+      </div>
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <h3>2023 - Innovation Hub</h3>
+          <p>Launched our R&D center focused on sustainable engineering solutions for the future.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="values" class="animate__animated">
+    <h2>Our Values & Culture</h2>
+    <div class="values-container">
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-medal"></i>
+        </div>
+        <h3>Quality First</h3>
+        <p>We never compromise on quality. Every machine undergoes rigorous testing to meet international standards.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-lightbulb"></i>
+        </div>
+        <h3>Innovation</h3>
+        <p>Continuous improvement drives us to develop cutting-edge solutions for evolving industrial needs.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3>People Focus</h3>
+        <p>Our team is our greatest asset. We foster a culture of learning, growth, and mutual respect.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-handshake"></i>
+        </div>
+        <h3>Integrity</h3>
+        <p>We build relationships on trust, transparency, and ethical business practices.</p>
+      </div>
+    </div>
+    
+    <div class="about-content" style="margin-top: 40px;">
+      <p>At SS Engineering Works, we believe in creating a workplace where talent thrives. Our team of 50+ engineers, technicians, and support staff work collaboratively to push the boundaries of industrial innovation.</p>
+    </div>
+  </section>
+
+  <section id="achievements" class="animate__animated">
+    <h2>Our Achievements</h2>
+    <div class="achievements">
+      <div class="achievement-card">
+        <div class="achievement-icon">
+          <i class="fas fa-award"></i>
+        </div>
+        <h3>National Engineering Excellence Award</h3>
+        <p>Recognized for innovative machinery design in 2012 and 2018</p>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">
+          <i class="fas fa-industry"></i>
+        </div>
+        <h3>10,000+ Machines Installed</h3>
+        <p>Trusted by businesses across India for reliable industrial solutions</p>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <h3>Green Manufacturing Certification</h3>
+        <p>Awarded for sustainable manufacturing practices in 2020</p>
+      </div>
+    </div>
+    
+    <div class="about-content" style="margin-top: 40px;">
+      <p>Our commitment to excellence has earned us partnerships with leading industrial organizations and recognition from industry bodies across India.</p>
+    </div>
+  </section>
+
+  <section id="sustainability" class="animate__animated">
+    <h2>Sustainability & Responsibility</h2>
+    <div class="sustainability">
+      <div class="sustainability-content">
+        <p>At SS Engineering Works, we're committed to sustainable engineering practices that minimize environmental impact while maximizing efficiency.</p>
+        <ul style="margin: 20px 0; padding-left: 20px;">
+          <li>Energy-efficient manufacturing processes</li>
+          <li>Waste reduction initiatives across operations</li>
+          <li>Recycled materials in machinery components</li>
+          <li>Water conservation systems in our facilities</li>
+          <li>Carbon footprint monitoring and reduction targets</li>
+        </ul>
+        <p>Our vision is to lead the industry toward a greener future through innovative engineering solutions that benefit both business and the environment.</p>
+      </div>
+      <div class="sustainability-image">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Sustainable Engineering">
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="animate__animated">
+    <h2>Client Testimonials</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p>"SS Engineering Works has transformed our production line. The quality of their machines is outstanding! Their team provided exceptional support throughout the installation process."</p>
+        <h4>Rajesh Kumar, Factory Owner</h4>
+      </div>
+      <div class="testimonial-card">
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p>"The Plastic Dana Machine we purchased has increased our efficiency by 40%. The after-sales service is remarkable - they respond within hours to any query."</p>
+        <h4>Anita Sharma, Production Manager</h4>
+      </div>
+      <div class="testimonial-card">
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+        </div>
+        <p>"Working with SS Engineering for 8 years, I've always received reliable machines and prompt service. Their custom solutions helped us overcome unique production challenges."</p>
+        <h4>Sanjay Verma, Plant Manager</h4>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision" class="animate__animated">
+    <h2>Our Vision for the Future</h2>
+    <div class="about-content">
+      <p>As we look ahead, SS Engineering Works is committed to:</p>
+      <ul style="text-align: left; max-width: 700px; margin: 20px auto;">
+        <li>Expanding our range of eco-friendly machinery solutions</li>
+        <li>Developing AI-integrated smart manufacturing systems</li>
+        <li>Establishing international partnerships for global reach</li>
+        <li>Creating vocational training programs for aspiring engineers</li>
+        <li>Reducing our carbon footprint by 50% by 2030</li>
+      </ul>
+      <p>We're excited to continue our journey of innovation, building on our legacy of excellence to create a brighter industrial future.</p>
+    </div>
+    
+    <div class="cta-container">
+      <h3 style="color: white;">Ready to Transform Your Production?</h3>
+      <p>Discover how our engineering solutions can enhance your operations</p>
+      <a href="contact.html" class="cta-button">Contact Us Today</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="social-links">
+      <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="product.html">Products</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <p style="margin: 20px 0;">SS Engineering Works - Engineering Excellence Since 2000</p>
+    <p>&copy; 2000 - <span id="current-year"></span> SS Engineering Works. All rights reserved.</p>
+  </footer>
+
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script>
+    // Stats counter animation
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 200;
+    
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-count');
+        const count = +counter.innerText;
+        
+        const inc = target / speed;
+        
+        if(count < target) {
+          counter.innerText = Math.ceil(count + inc);
+          setTimeout(updateCount, 1);
+        } else {
+          counter.innerText = target;
+        }
+      }
+      
+      updateCount();
+    });
+    
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('active');
+      } else {
+        backToTop.classList.remove('active');
+      }
+    });
+    
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // Set current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    
+    // Add animation to sections when scrolling
+    const sections = document.querySelectorAll('section');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+    
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+    
+    // Highlight current nav link
+    const navLinks = document.querySelectorAll('nav a');
+    
+    window.addEventListener('scroll', () => {
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        
+        if (pageYOffset >= (sectionTop - 300)) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').includes(current)) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
