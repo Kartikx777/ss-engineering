@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SS Engineering Works - Industrial Machinery Experts</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0056b3;
+      --primary-dark: #003d7a;
+      --secondary: #ff6b00;
+      --dark: #1f2a44;
+      --light: #f8f9fa;
+      --accent: #00a8e8;
+      --success: #28a745;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    body {
+      line-height: 1.6;
+      background: #f4f4f4;
+      scroll-behavior: smooth;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 60px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover;
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    header img {
+      width: 150px;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+      transition: transform 0.5s ease;
+    }
+
+    header img:hover {
+      transform: scale(1.05) rotate(5deg);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      font-weight: 700;
+    }
+
+    #quote {
+      font-size: 1.2rem;
+      font-style: italic;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 15px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50px;
+      backdrop-filter: blur(5px);
+      transition: all 0.5s ease;
+    }
+
+    #quote:hover {
+      background: rgba(255,255,255,0.2);
+      transform: scale(1.02);
+    }
+
+    nav {
+      background: var(--dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 8px 15px;
+      font-weight: 500;
+      font-size: 16px;
+      transition: all 0.3s;
+      padding: 8px 15px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+    }
+
+    nav a i {
+      margin-right: 8px;
+    }
+
+    nav a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    nav a.active {
+      background: var(--secondary);
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 1200px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary));
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      margin-bottom: 25px;
+      font-size: 2.2rem;
+      text-align: center;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      justify-items: center;
+    }
+
+    .product-card {
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      overflow: hidden;
+      background: white;
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .product-card h3 {
+      padding: 15px;
+      background: var(--dark);
+      color: white;
+      font-size: 18px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-info p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .product-features {
+      list-style: none;
+      margin-bottom: 15px;
+    }
+
+    .product-features li {
+      padding: 5px 0;
+      font-size: 13px;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .product-features li::before {
+      content: "✓";
+      color: var(--success);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+      gap: 10px;
+    }
+
+    .contact-buttons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 10px 20px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s;
+      font-size: 15px;
+      font-weight: 500;
+      min-width: 120px;
+    }
+
+    .contact-buttons a i {
+      margin-right: 8px;
+    }
+
+    .contact-buttons a:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-buttons a.whatsapp {
+      background: #25D366;
+    }
+
+    .contact-buttons a.whatsapp:hover {
+      background: #128C7E;
+    }
+
+    .view-more-card {
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--secondary), #ff8c00);
+      text-align: center;
+      padding: 30px 20px;
+      box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);
+      margin: 0 auto;
+      width: 100%;
+      max-width: 300px;
+      transition: all 0.3s ease;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      height: 100%;
+      border: none;
+    }
+
+    .view-more-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(255, 107, 0, 0.4);
+      background: linear-gradient(135deg, #ff8c00, var(--secondary));
+    }
+
+    .view-more-card h3 {
+      font-size: 22px;
+      margin: 15px 0;
+      font-weight: 600;
+    }
+
+    .view-more-card i {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .why-us-list, .faq-list {
+      list-style: none;
+      padding: 0;
+      margin: 30px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .why-us-list li, .faq-list li {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 10px 0;
+      width: 90%;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+      border-left: 5px solid var(--primary);
+    }
+
+    .why-us-list li:hover, .faq-list li:hover {
+      transform: translateX(10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .why-us-list li::before, .faq-list li::before {
+      content: "✓";
+      margin-right: 15px;
+      font-size: 24px;
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    .why-us-list li strong, .faq-list li strong {
+      color: var(--primary-dark);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      position: relative;
+      transition: all 0.3s ease;
+      border-top: 5px solid var(--accent);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+  
+
+    .testimonial-card::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 60px;
+  color: rgba(0, 168, 232, 0.1);
+  font-family: serif;
+  line-height: 1;
+}
+
+
+    .testimonial-card p {
+      font-style: italic;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-card h4 {
+      color: var(--primary);
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .testimonial-card h4::before {
+      content: "- ";
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      min-width: 250px;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 20px;
+      color: white;
+      font-size: 24px;
+    }
+
+    .contact-details h3 {
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+      font-size: 18px;
+    }
+
+    .contact-details p {
+      color: #666;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--dark);
+      color: white;
+      margin-top: 60px;
+      position: relative;
+    }
+
+    footer::before {
+      content: "Since 2000";
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      font-weight: 300;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      margin: 0 10px;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--secondary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 99;
+    }
+
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      
+      #quote {
+        font-size: 1rem;
+      }
+      
+      nav {
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+        justify-content: flex-start;
+        padding: 10px;
+      }
+      
+      nav a {
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+      
+      section {
+        margin: 15px;
+        padding: 30px 15px;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+      }
+      
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-info {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .contact-item {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+
+    /* Animation classes */
+    .fade-in {
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="lord-ganesha-the-lord-of-wisdom-design-art-illustration-vector-removebg-preview.png" alt="SS Engineering Works Logo" class="pulse">
+    <h1>SS Engineering Works</h1>
+    <p id="quote">"Innovating Industrial Solutions for a Better Tomorrow."</p>
+  </header>
+
+  <nav>
+    <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+    <a href="product.html"><i class="fas fa-box-open"></i> Products</a>
+    <a href="#whyus"><i class="fas fa-star"></i> Why Us</a>
+    <a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="#testimonials"><i class="fas fa-comments"></i> Testimonials</a>
+    <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+  </nav>
+
+  <section id="products" class="fade-in">
+    <h2>Our Premium Products</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">Discover our high-quality industrial machinery designed for efficiency and durability, trusted by businesses across India.</p>
+    
+    <div class="product-grid">
+      <div class="product-card">
+        <a href="product.html">
+          <img src="mother-baby-plastic-extruder-1717058717-7453071.jpeg" alt="Mother Baby Plastic Dana Machine">
+          <h3>Mother Baby Plastic Dana Machine</h3>
+        </a>
+        <div class="product-info">
+          <p>High-efficiency machine for plastic recycling with advanced features.</p>
+          <ul class="product-features">
+            <li>Capacity: 100-500 kg/hr</li>
+            <li>Energy efficient motor</li>
+            <li>Low maintenance</li>
+            <li>1 year warranty</li>
+          </ul>
+        </div>
+        <div class="contact-buttons">
+          <a href="tel:+919311115721"><i class="fas fa-phone"></i> Call Now</a>
+          <a href="https://wa.me/919311115721" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+      
+      <div class="product-card">
+        <a href="product.html">
+          <img src="plastic extruder machine.webp" alt="Plastic Extruder Machine">
+          <h3>Plastic Extruder Machine</h3>
+        </a>
+        <div class="product-info">
+          <p>Advanced extruder for consistent plastic processing and output.</p>
+          <ul class="product-features">
+            <li>Capacity: 200-800 kg/hr</li>
+            <li>Precision temperature control</li>
+            <li>Auto-cut system</li>
+            <li>1 year warranty</li>
+          </ul>
+        </div>
+        <div class="contact-buttons">
+          <a href="tel:+919311115721"><i class="fas fa-phone"></i> Call Now</a>
+          <a href="https://wa.me/919311115721" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+      
+      <a href="product.html" class="view-more-card">
+        <i class="fas fa-arrow-right"></i>
+        <h3>View All Products</h3>
+        <p>Explore our full range of industrial machinery</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="whyus" class="fade-in">
+    <h2>Why Choose SS Engineering Works</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">We stand out in the industry with our commitment to quality, innovation, and customer satisfaction.</p>
+    
+    <ul class="why-us-list">
+      <li><strong>23+ Years of Expertise</strong> — Decades of experience in engineering industrial solutions</li>
+      <li><strong>Premium Quality Machines</strong> — Built to last with high-grade materials</li>
+      <li><strong>Custom Solutions</strong> — Tailored machinery to meet your specific needs</li>
+      <li><strong>Nationwide Service</strong> — Pan India delivery and installation</li>
+      <li><strong>Comprehensive Support</strong> — Installation, training, and after-sales service</li>
+      <li><strong>Competitive Pricing</strong> — Quality machines at affordable prices</li>
+      <li><strong>Trusted Reputation</strong> — Hundreds of satisfied customers since 2000</li>
+    </ul>
+  </section>
+
+  <section id="testimonials" class="fade-in">
+    <h2>What Our Valued Clients Say</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">Don't just take our word for it - hear from businesses that have grown with our machines.</p>
+    
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p>"SS Engineering Works has transformed our production line. Their Plastic Dana Machine increased our output by 40% while reducing energy costs. The after-sales support is exceptional."</p>
+        <h4>Rajesh Kumar, Factory Owner</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"We purchased three machines from SS Engineering and each has performed beyond expectations. The team helped us customize the machines perfectly for our unique requirements."</p>
+        <h4>Anita Sharma, Production Manager</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"From consultation to installation, the professionalism was outstanding. Our productivity has increased dramatically and maintenance costs are minimal. Highly recommended!"</p>
+        <h4>Vikram Singh, Business Owner</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"The extruder machine we bought has paid for itself within 8 months. The build quality is superior to other brands we've used. SS Engineering is now our go-to supplier."</p>
+        <h4>Priya Mehta, Operations Head</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"As a startup, we needed reliable equipment on a budget. SS Engineering delivered exactly that - quality machines at reasonable prices with excellent support."</p>
+        <h4>Suresh Patel, Entrepreneur</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"After using machines from 3 different suppliers, we've standardized on SS Engineering. Their durability and performance are unmatched in the industry."</p>
+        <h4>Alok Gupta, Manufacturing Director</h4>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="fade-in">
+    <h2>Frequently Asked Questions</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">Find answers to common questions about our products and services.</p>
+    
+    <ul class="faq-list">
+      <li><strong>What warranty do you offer?</strong> — All machines come with a comprehensive 1-year warranty covering parts and labor.</li>
+      <li><strong>Can you customize machines?</strong> — Absolutely! We specialize in custom solutions tailored to your production needs.</li>
+      <li><strong>Do you provide installation?</strong> — Yes, our technicians will install and commission the machine at your site.</li>
+      <li><strong>What about after-sales support?</strong> — We offer 24/7 technical support and have service centers across India.</li>
+      <li><strong>How long is delivery?</strong> — Standard machines ship in 7-10 days; custom solutions may take 2-4 weeks.</li>
+      <li><strong>Do you offer financing?</strong> — We partner with financial institutions to provide flexible payment options.</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="fade-in">
+    <h2>Get In Touch With Us</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">Ready to upgrade your production line? Contact our experts today for a consultation.</p>
+    
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <i class="fas fa-phone"></i>
+        </div>
+        <div class="contact-details">
+          <h3>Call Us</h3>
+          <p>+91 9311115721</p>
+          <p></p>
+        </div>
+      </div>
+      
+      <div class="contact-item">
+        <div class="contact-icon">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="contact-details">
+          <h3>Email Us</h3>
+          <p>ss.engineeeringworks</p>
+          <p>@gmail.com</p>
+          
+        </div>
+      </div>
+      
+      <div class="contact-item">
+        <div class="contact-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div class="contact-details">
+          <h3>Visit Us</h3>
+          <p> A-32 SEC-4 BAWANA</p>
+          <p>INDUSTRIAL AREA</p>
+          <p>Delhi, India - 110039</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="contact-buttons" style="margin-top: 40px;">
+      <a href="tel:+919311115721"><i class="fas fa-phone"></i> Call Now</a>
+      <a href="https://wa.me/919311115721" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="mailto:ss.engineeeringworks@gmail.com"><i class="fas fa-envelope"></i> Email Us</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="social-links">
+      <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p style="margin: 15px 0;">SS Engineering Works - Your Trusted Industrial Machinery Partner</p>
+    <p>&copy; 2000 - <span id="current-year"></span> SS Engineering Works. All rights reserved.</p>
+  </footer>
+
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script>
+    // Quotes array
+    const quotes = [
+      "Innovating Industrial Solutions for a Better Tomorrow.",
+      "Engineering Excellence Since 2000.",
+      "Your Partner in Manufacturing Success.",
+      "Quality Machines for Quality Production.",
+      "Transforming Industries with Reliable Technology."
+    ];
+
+    let currentQuoteIndex = 0;
+
+    function changeQuote() {
+      currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+      document.getElementById('quote').innerText = quotes[currentQuoteIndex];
+    }
+
+    // Change quote every 5 seconds
+    setInterval(changeQuote, 5000);
+
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('active');
+      } else {
+        backToTop.classList.remove('active');
+      }
+    });
+    
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // Set current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Add animation to sections when scrolling
+    const sections = document.querySelectorAll('section');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+    
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+
+    // Highlight current nav link
+    const navLinks = document.querySelectorAll('nav a');
+    
+    window.addEventListener('scroll', () => {
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        
+        if (pageYOffset >= (sectionTop - 300)) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').includes(current)) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
